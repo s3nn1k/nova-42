@@ -10,7 +10,7 @@
 
 / {
     behaviors {
-        // Left HRM — triggered only by right-hand keys + right thumb
+        // HRM левой половины - срабатывает только от клавиш правой половины и её пальцев
         hrml: hrm_left {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -27,7 +27,7 @@
             >;
         };
 
-        // Right HRM — triggered only by left-hand keys + left thumb
+        // HRM правой половины - срабатывает только от клавиш левой половины и её пальцев
         hrmr: hrm_right {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -49,59 +49,59 @@
         compatible = "zmk,keymap";
 
         // =========================
-        // Base Layer
+        // Базовый слой
         // =========================
         default_layer {
             display-name = "Base";
             bindings = <
-                // Row 1 (Top letters)
+                // Ряд 1 (верхний)
                 // | ` | Q | W | E | R | T |   | Y | U | I | O | P | [ |
                 &kp GRAVE   &kp Q        &kp W        &kp E        &kp R         &kp T      &kp Y  &kp U         &kp I        &kp O        &kp P           &kp LBKT
 
-                // Row 2 (Home row) — hold for modifier, tap for letter
+                // Ряд 2 (домашний) - тап даёт букву, удержание - модификатор
                 // | TAB | A/LCTRL | S/LALT | D/LGUI | F/LSHFT | G |   | H | J/RSHFT | K/RGUI | L/RALT | ;/RCTRL | ' |
                 &kp TAB &hrml LCTRL A &hrml LALT S &hrml LGUI D &hrml LSHFT F &kp G      &kp H  &hrmr RSHFT J &hrmr RGUI K &hrmr RALT L &hrmr RCTRL SEMI &kp SQT
 
-                // Row 3 (Bottom letters)
+                // Ряд 3 (нижний)
                 // | ] | Z | X | C | V | B |   | N | M | , | . | / | \ |
                 &kp RBKT   &kp Z        &kp X        &kp C        &kp V         &kp B      &kp N  &kp M         &kp COMMA    &kp DOT      &kp FSLH        &kp BSLH 
 
-                // Thumb cluster
+                // Клавиши больших пальцев
                 // | ESC | MO(Raise) | SPACE |   | ENTER | MO(Lower) | BACKSPACE |
                 &kp ESC  &mo 2  &kp SPACE    &kp RET  &mo 1  &kp BSPC
             >;
         };
 
         // =========================
-        // Lower Layer (1) — Navigation + F-keys + System
+        // Слой Lower (1) - навигация, F-клавиши, система
         // =========================
         lower_layer {
             display-name = "Lower";
             bindings = <
-                // Row 1: BT0  F1-F4  PREV  |  PGUP PGDN HOME END DEL ·
+                // Ряд 1: BT0  F1-F4  PREV  |  PGUP PGDN HOME END DEL .
                 &bt BT_SEL 0  &kp F1  &kp F2   &kp F3   &kp F4   &kp C_PREV    &kp PG_UP    &kp PG_DN    &kp HOME     &kp END      &kp DEL    &trans
-                // Row 2: BT1  F5-F8  PP    |  LEFT DOWN UP  RIGHT · ·
+                // Ряд 2: BT1  F5-F8  PP    |  LEFT DOWN UP  RIGHT . .
                 &bt BT_SEL 1  &kp F5  &kp F6   &kp F7   &kp F8   &kp C_PP      &kp LEFT     &kp DOWN     &kp UP       &kp RIGHT    &trans     &trans
-                // Row 3: BTCLR F9-F12 NEXT |  VOL- VOL+ BRI- BRI+ MUTE ·
+                // Ряд 3: BTCLR F9-F12 NEXT |  VOL- VOL+ BRI- BRI+ MUTE .
                 &bt BT_CLR    &kp F9  &kp F10  &kp F11  &kp F12  &kp C_NEXT    &kp C_VOL_DN &kp C_VOL_UP &kp C_BRI_DN &kp C_BRI_UP &kp C_MUTE &trans
-                // Thumb cluster
+                // Клавиши больших пальцев
                 &trans  &trans  &trans    &trans  &trans  &trans
             >;
         };
 
         // =========================
-        // Raise Layer (2) — Numbers + Symbols
+        // Слой Raise (2) - цифры и символы
         // =========================
         raise_layer {
             display-name = "Raise";
             bindings = <
-                // Row 1: · ^ 1 2 3 + = [ ] % & ·
+                // Ряд 1: . ^ 1 2 3 + = [ ] % & .
                 &trans  &kp CARET  &kp N1  &kp N2  &kp N3  &kp PLUS   &kp EQUAL  &kp LBKT  &kp RBKT  &kp PRCNT  &kp AMPS  &trans
-                // Row 2: · # 4 5 6 - _ ( ) * $ ·
+                // Ряд 2: . # 4 5 6 - _ ( ) * $ .
                 &trans  &kp HASH   &kp N4  &kp N5  &kp N6  &kp MINUS  &kp UNDER  &kp LPAR  &kp RPAR  &kp ASTRK  &kp DLLR  &trans
-                // Row 3: · · 7 8 9 0 ! { } @ · ·
+                // Ряд 3: . . 7 8 9 0 ! { } @ . .
                 &trans  &trans     &kp N7  &kp N8  &kp N9  &kp N0     &kp EXCL   &kp LBRC  &kp RBRC  &kp AT     &trans    &trans
-                // Thumb cluster
+                // Клавиши больших пальцев
                 &trans  &trans  &trans    &trans  &trans  &trans
             >;
         };
